@@ -25,12 +25,14 @@ Zenn連載の[第1回記事（1プロジェクトならSubagentでいい。複�
 │       └── project.yaml            # 対象プロダクトの設定例（UIパス・テストパス・QA方針）
 ├── scripts/
 │   ├── pdm-guard.py                # 停止条件・再試行上限・全体ブレーカーの確認
+│   ├── pdm-queue.py                # プロジェクトのやることキュー管理 CLI（queue.json）
 │   ├── scope_check.py              # git diff から製品/テスト/文書の変更行数を実測
 │   ├── scope-check.sh              # scope_check.py のラッパー
 │   ├── qinbox.py                   # 質問受信箱 CLI（画像必須チェック・回答記録・通知）
 │   ├── qinbox-server.py            # ローカルWeb受信箱サーバ（127.0.0.1:8787、Python標準ライブラリのみ）
 │   └── tests/
 │       ├── test_guardrails.py      # pdm-guard.py / scope-check.sh の単体テスト
+│       ├── test_pdm_queue.py       # pdm-queue.py の単体テスト
 │       └── test_qinbox_sample.py   # qinbox の単体テスト
 └── examples/
     ├── state/                      # 架空チケットの state 例（正常・上限停止・STOP）
@@ -86,7 +88,17 @@ python3 scripts/qinbox-server.py
 
 `herdr` が未導入の環境ではデモ通知モードとして動作し、ブラウザから回答すると `state/sample-app/questions/open/DEMO-Q1.json` へ保存されたうえで標準エラーへ通知メッセージが出力されます。
 
-### 4. 単体テストを実行する
+### 4. やることキュー（`scripts/pdm-queue.py`）を試す
+
+PdM の「次にやること」を `state/<project>/queue.json` で管理する CLI です（優先度・期限・`ready` / `waiting_human` / `waiting_external` / `scheduled` 状態・声かけ上限を制御します）。
+
+```bash
+python3 scripts/pdm-queue.py sample-app add --title "DEMO-105 の QA 確認" --next "ステージング確認を依頼" --ticket DEMO-105 --priority 2
+python3 scripts/pdm-queue.py sample-app list
+python3 scripts/pdm-queue.py sample-app next
+```
+
+### 5. 単体テストを実行する
 
 ```bash
 python3 -m unittest discover -s scripts/tests -v
