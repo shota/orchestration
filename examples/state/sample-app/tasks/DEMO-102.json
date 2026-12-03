@@ -1,0 +1,20 @@
+{
+  "ticket": "DEMO-102",
+  "project": "sample-app",
+  "step": 4,
+  "branch": "feature/DEMO-102",
+  "pr_url": "https://github.com/example/sample-app/pull/45",
+  "status_text": "ステージング検証中",
+  "history": [
+    { "time": "2026-11-20T11:00:00+09:00", "event": "dispatch", "step": 1, "line": "sonnet" },
+    { "time": "2026-11-20T11:05:00+09:00", "event": "jira_advanced", "from": "AIに依頼", "to": "処理中" },
+    { "time": "2026-11-20T11:10:00+09:00", "event": "dispatch", "step": 3, "line": "sonnet" },
+    { "time": "2026-11-20T11:40:00+09:00", "event": "jira_advanced", "from": "処理中", "to": "ステージング検証中" },
+    { "time": "2026-11-20T12:00:00+09:00", "event": "dispatch", "step": 4, "line": "sonnet" },
+    { "time": "2026-11-20T12:15:00+09:00", "event": "triage", "step": 4, "result": "done", "line": "sonnet" },
+    { "time": "2026-11-20T13:00:00+09:00", "event": "dispatch", "step": 4, "line": "sonnet" },
+    { "time": "2026-11-20T13:20:00+09:00", "event": "triage", "step": 4, "result": "done", "line": "sonnet" },
+    { "time": "2026-11-20T14:00:00+09:00", "event": "dispatch", "step": 4, "line": "sonnet" },
+    { "time": "2026-11-20T14:25:00+09:00", "event": "triage", "step": 4, "result": "blocked", "line": "sonnet" }
+  ]
+}

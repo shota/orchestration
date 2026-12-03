@@ -1,0 +1,31 @@
+# サンプルアプリ（架空のEC管理SaaS）
+# 不明な値は null。推測で埋めない。
+
+ticket_prefix: DEMO
+repo: git@github.com:example/sample-app.git
+local_path: ~/workspace/sample-app
+base_branch: main
+worktree_dir: .worktrees/feature
+
+stack:
+  - typescript / nextjs
+  - python / fastapi
+
+deploy:
+  type: staging_tag
+  staging_url: https://staging.example.invalid
+
+test:
+  store: staging-demo-store.example.invalid
+  user: qa-demo-user
+
+local_verify: full
+qa_policy: machine_leaning
+
+ui_paths:
+  - frontend/**
+  - resources/views/**
+
+scope:
+  test_paths:
+    - autotest/**

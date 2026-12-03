@@ -1,0 +1,20 @@
+{
+  "ticket": "DEMO-101",
+  "step": 1,
+  "status": "done",
+  "summary": "受入条件: 管理画面の注文一覧で絞り込み条件を名前付きで保存し、画面を再読み込みしても復元できること。変更予定: 絞り込み条件保存APIの追加とフロント側保存ボタンの実装。画面変更: あり（保存ボタンとドロップダウン追加のためステップ2で画面確認を行う）。",
+  "open_questions": [],
+  "scope": {
+    "files": [
+      "frontend/src/pages/orders/OrderFilterBar.tsx",
+      "backend/app/api/order_filters.py"
+    ],
+    "product_lines": 140,
+    "note": "単体テストとAPI結合テストの追加は製品コード見積もり外（予算は製品コードの2倍以内）"
+  },
+  "pr_url": null,
+  "screenshots": [],
+  "risks": [
+    "既存の注文一覧クエリパラメータと保存条件名が衝突する場合の優先順位をステップ3で検証する"
+  ]
+}

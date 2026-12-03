@@ -1,0 +1,23 @@
+{
+  "ticket": "DEMO-101",
+  "project": "sample-app",
+  "step": 4,
+  "branch": "feature/DEMO-101",
+  "pr_url": "https://github.com/example/sample-app/pull/42",
+  "status_text": "処理中",
+  "scope_budget": {
+    "files": [
+      "frontend/src/pages/orders/OrderFilterBar.tsx",
+      "backend/app/api/order_filters.py"
+    ],
+    "product_lines": 140
+  },
+  "history": [
+    { "time": "2026-11-20T10:00:00+09:00", "event": "dispatch", "step": 1, "line": "sonnet" },
+    { "time": "2026-11-20T10:08:00+09:00", "event": "triage", "step": 1, "result": "done", "line": "sonnet" },
+    { "time": "2026-11-20T10:09:00+09:00", "event": "jira_advanced", "from": "AIに依頼", "to": "処理中" },
+    { "time": "2026-11-20T10:10:00+09:00", "event": "dispatch", "step": 3, "line": "sonnet" },
+    { "time": "2026-11-20T10:35:00+09:00", "event": "triage", "step": 3, "result": "done", "line": "sonnet" },
+    { "time": "2026-11-20T10:36:00+09:00", "event": "jira_advanced", "from": "処理中", "to": "ステージング検証中" }
+  ]
+}

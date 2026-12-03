@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PdM worker report",
+  "description": "ワーカーがステップ終了時に <worktree>/.pdm/result.json へ書く結果",
+  "type": "object",
+  "required": ["ticket", "step", "status", "summary", "open_questions", "pr_url", "screenshots", "risks"],
+  "additionalProperties": false,
+  "properties": {
+    "ticket": { "type": "string", "pattern": "^[A-Z][A-Z0-9]+-[0-9]+$" },
+    "step": { "type": "integer", "minimum": 1, "maximum": 7 },
+    "status": {
+      "enum": ["done", "blocked", "failed"],
+      "description": "done=完了条件を満たした / blocked=答えが必要で止まった / failed=続行不能"
+    },
+    "summary": { "type": "string", "description": "やったこと・結果・次のステップへの引き継ぎ" },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "blocked の理由。1項目1質問"
+    },
+    "scope": {
+      "type": "object",
+      "description": "ステップ1で書く規模の見積もり（rules/guardrails.md 1）。受入条件を満たす最小の変更で見積もる",
+      "required": ["files", "product_lines"],
+      "additionalProperties": false,
+      "properties": {
+        "files": { "type": "array", "items": { "type": "string" }, "description": "触る製品コードのファイルのパス" },
+        "product_lines": { "type": "integer", "minimum": 0, "description": "製品コードの追加＋削除の見積もり行数" },
+        "note": { "type": "string", "description": "見積もりの前提・含めなかったもの" }
+      }
+    },
+    "pr_url": { "type": ["string", "null"] },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["path", "caption"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string", "description": "絶対パス" },
+              "caption": { "type": "string", "description": "何の画面か・どこを見てほしいか" }
+            }
+          }
+        ]
+      },
+      "description": "スクリーンショット。画面に関わるときは {path, caption} で書く（承認UI・質問カードに表示するため）"
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "リリース時のリスク要因として気づいたこと"
+    }
+  }
+}
