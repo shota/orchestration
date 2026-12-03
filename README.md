@@ -27,12 +27,16 @@ AIエージェント（Claude Code / Codex 等）に開発チケットの進行�
 │   ├── pdm-guard.py                # 停止条件・再試行上限・全体ブレーカーの確認
 │   ├── scope_check.py              # git diff から製品/テスト/文書の変更行数を実測
 │   ├── scope-check.sh              # scope_check.py のラッパー
+│   ├── qinbox.py                   # 質問受信箱 CLI（画像必須チェック・回答記録・通知）
+│   ├── qinbox-server.py            # ローカルWeb受信箱サーバ（127.0.0.1:8787、Python標準ライブラリのみ）
 │   └── tests/
-│       └── test_guardrails.py      # pdm-guard.py / scope-check.sh の単体テスト
+│       ├── test_guardrails.py      # pdm-guard.py / scope-check.sh の単体テスト
+│       └── test_qinbox_sample.py   # qinbox の単体テスト
 └── examples/
     ├── state/                      # 架空チケットの state 例（正常・上限停止・STOP）
     ├── worker-reports/             # report.schema.json 準拠の報告例
-    └── escalation/                 # 人へ判断を求めるときの質問JSON例
+    ├── escalation/                 # 人へ判断を求めるときの質問JSON例
+    └── qinbox/                     # qinbox デモ用の質問JSON・ダミー画面画像
 ```
 
 ## 5分で手元で試す（Python 3 + git + bash のみ）
@@ -67,12 +71,27 @@ PDM_STATE_DIR=examples/state python3 scripts/pdm-guard.py sample-app-stopped
 bash scripts/scope-check.sh . origin/main --project sample-app
 ```
 
-### 3. 単体テストを実行する
+### 3. 質問受信箱（`qinbox`）をローカルブラウザで試す
+
+Python 標準ライブラリだけで動くローカルWeb受信箱です。デモ用の質問カード（`DEMO-Q1`・ダミー画面スクショ付き）を登録してブラウザから回答できます。
+
+```bash
+# 1. デモ質問を登録（ダミー画像パスを絶対パスへ置換して流し込む）
+sed "s|__SAMPLE_IMAGE_PATH__|$PWD/examples/qinbox/demo-filter-bar.png|" examples/qinbox/demo-ui-qa.json \
+  | python3 scripts/qinbox.py add sample-app -
+
+# 2. ローカル受信箱サーバを起動（別ターミナルで http://127.0.0.1:8787 を開く）
+python3 scripts/qinbox-server.py
+```
+
+`herdr` が未導入の環境ではデモ通知モードとして動作し、ブラウザから回答すると `state/sample-app/questions/open/DEMO-Q1.json` へ保存されたうえで標準エラーへ通知メッセージが出力されます。
+
+### 4. 単体テストを実行する
 
 ```bash
 python3 -m unittest discover -s scripts/tests -v
 ```
 
-## この初版に含めていないもの
+## この公開サンプルに含めていないもの
 
-実運用ではチケット管理ツール（Jira / Linear）、ワーカーのペイン起動基盤、ブラウザから回答する質問受信箱（qinbox）やセッション自動リセットスクリプトと連携していますが、この初版サンプルでは単体で試せる「ルール・契約・ガードレール」に絞っています。
+実運用ではチケット管理ツール（Jira / Linear）、ワーカーのペイン起動基盤、Slack承認ボット、セッション自動リセットスクリプトと連携していますが、この公開サンプルでは外部アカウントなしで手元で試せる「ルール・契約・ガードレール・ローカル質問受信箱（qinbox）」に絞っています。
