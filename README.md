@@ -95,3 +95,10 @@ python3 -m unittest discover -s scripts/tests -v
 ## この公開サンプルに含めていないもの
 
 実運用ではチケット管理ツール（Jira / Linear）、ワーカーのペイン起動基盤、Slack承認ボット、セッション自動リセットスクリプトと連携していますが、この公開サンプルでは外部アカウントなしで手元で試せる「ルール・契約・ガードレール・ローカル質問受信箱（qinbox）」に絞っています。
+
+## AI開発の自動化・体制構築のご相談
+
+自社の開発ワークフローに合わせたPdMリポジトリ・ガードレール・テスト多重化・体制構築のご相談や壁打ちは、以下からお気軽にご連絡ください。
+
+- 問い合わせフォーム: [こちら](https://docs.google.com/forms/d/e/1FAIpQLSdjKL-i29G-DaH5lhqDbgqFEnKt2eoAxbvC5BbyjJm82ci66Q/viewform)
+- X (旧Twitter): [@shotaw](https://x.com/shotaw)
